@@ -55,14 +55,14 @@ const SCHEDULE = [
 ];
 
 const PEOPLE = [
-  { name: "Yuanchen Bei", aff: "University of Illinois Urbana-Champaign", url: "https://yuanchenbei.github.io/" },
-  { name: "Weizhi Zhang", aff: "University of Illinois Chicago", url: "https://davidzwz.github.io/" },
-  { name: "Hyunsik Yoo", aff: "University of Illinois Urbana-Champaign", url: "https://hsyoo32.github.io/" },
-  { name: "Dongqi Fu", aff: "Meta", url: "https://dongqifu.github.io/" },
-  { name: "Yinglong Xia", aff: "Meta", url: "https://ai.meta.com/people/ying-long-xia/" },
-  { name: "Hong Li", aff: "Meta", url: "https://scholar.google.com/citations?user=pl6w3IsAAAAJ" },
-  { name: "Philip S. Yu", aff: "University of Illinois Chicago", url: "https://cs.uic.edu/profiles/philip-yu/" },
-  { name: "Hanghang Tong", aff: "University of Illinois Urbana-Champaign", url: "http://tonghanghang.org/" },
+  { name: "Yuanchen Bei", role: "PhD Student", aff: "University of Illinois Urbana-Champaign", url: "https://yuanchenbei.github.io/" },
+  { name: "Weizhi Zhang", role: "PhD Student", aff: "University of Illinois Chicago", url: "https://davidzwz.github.io/" },
+  { name: "Hyunsik Yoo", role: "PhD Student", aff: "University of Illinois Urbana-Champaign", url: "https://hsyoo32.github.io/" },
+  { name: "Dongqi Fu", role: "Senior Research Scientist", aff: "Meta", url: "https://dongqifu.github.io/" },
+  { name: "Yinglong Xia", role: "", aff: "Meta", url: "https://ai.meta.com/people/ying-long-xia/" },
+  { name: "Hong Li", role: "Director, Principal Research Scientist", aff: "Meta", url: "https://scholar.google.com/citations?user=pl6w3IsAAAAJ" },
+  { name: "Philip S. Yu", role: "Distinguished Professor", aff: "University of Illinois Chicago", url: "https://cs.uic.edu/profiles/philip-yu/" },
+  { name: "Hanghang Tong", role: "Professor", aff: "University of Illinois Urbana-Champaign", url: "http://tonghanghang.org/" },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -160,7 +160,7 @@ $("#people").innerHTML = PEOPLE.map((p) => {
   const tag = p.url ? "a" : "div";
   const href = p.url ? ` href="${p.url}" target="_blank" rel="noopener"` : "";
   return `<${tag} class="person reveal"${href}>
-    <h3>${esc(p.name)}</h3><div class="aff">${esc(p.aff)}</div>
+    <h3>${esc(p.name)}</h3>${p.role ? `<div class="role">${esc(p.role)}</div>` : ""}<div class="aff">${esc(p.aff)}</div>
     ${p.url ? `<span class="home">Homepage <svg width="12" height="12"><use href="#i-ext"/></svg></span>` : ""}
   </${tag}>`;
 }).join("");

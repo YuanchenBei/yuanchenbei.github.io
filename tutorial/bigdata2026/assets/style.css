@@ -259,7 +259,8 @@ button { font: inherit; color: inherit; }
 .person { display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 20px 18px; transition: transform .2s, box-shadow .2s, border-color .2s; }
 a.person:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--line-2); }
 .person h3 { margin: 0; font: 700 18px/1.25 var(--f-head); letter-spacing: -.01em; }
-.person .aff { margin-top: 6px; font-size: 13.5px; line-height: 1.45; color: var(--ink-3); flex: 1; }
+.person .role { margin-top: 6px; font: 600 13.5px/1.4 var(--f-body); color: var(--ink-2); }
+.person .aff { margin-top: 3px; font-size: 13.5px; line-height: 1.45; color: var(--ink-3); flex: 1; }
 .person .home { display: inline-flex; align-items: center; gap: 5px; margin-top: 14px; font: 500 12px/1 var(--f-mono); color: var(--ink-2); }
 a.person:hover .home { color: var(--ink); text-decoration: underline; }
 
