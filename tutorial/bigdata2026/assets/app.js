@@ -59,7 +59,7 @@ const PEOPLE = [
   { name: "Weizhi Zhang", role: "PhD Student", aff: "University of Illinois Chicago", url: "https://davidzwz.github.io/" },
   { name: "Hyunsik Yoo", role: "PhD Student", aff: "University of Illinois Urbana-Champaign", url: "https://hsyoo32.github.io/" },
   { name: "Dongqi Fu", role: "Senior Research Scientist", aff: "Meta", url: "https://dongqifu.github.io/" },
-  { name: "Yinglong Xia", role: "", aff: "Meta", url: "https://ai.meta.com/people/ying-long-xia/" },
+  { name: "Yinglong Xia", role: "Applied Research Scientist", aff: "Meta", url: "https://ai.meta.com/people/ying-long-xia/" },
   { name: "Hong Li", role: "Director, Principal Research Scientist", aff: "Meta", url: "https://scholar.google.com/citations?user=pl6w3IsAAAAJ" },
   { name: "Philip S. Yu", role: "Distinguished Professor", aff: "University of Illinois Chicago", url: "https://cs.uic.edu/profiles/philip-yu/" },
   { name: "Hanghang Tong", role: "Professor", aff: "University of Illinois Urbana-Champaign", url: "http://tonghanghang.org/" },
