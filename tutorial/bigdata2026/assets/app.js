@@ -54,15 +54,14 @@ const SCHEDULE = [
   { no: "Q&A", title: "Q&A and Discussion", sub: "", min: 10, scope: null, topics: [] },
 ];
 
-/* TODO: add homepages for everyone and photos (assets/img/people/*.jpg). */
 const PEOPLE = [
   { name: "Yuanchen Bei", aff: "University of Illinois Urbana-Champaign", url: "https://yuanchenbei.github.io/" },
-  { name: "Weizhi Zhang", aff: "University of Illinois Chicago", url: "" },
-  { name: "Hyunsik Yoo", aff: "University of Illinois Urbana-Champaign", url: "" },
-  { name: "Dongqi Fu", aff: "Meta", url: "" },
-  { name: "Yinglong Xia", aff: "Meta", url: "" },
-  { name: "Hong Li", aff: "Meta", url: "" },
-  { name: "Philip S. Yu", aff: "University of Illinois Chicago", url: "https://www.cs.uic.edu/PSYu/" },
+  { name: "Weizhi Zhang", aff: "University of Illinois Chicago", url: "https://davidzwz.github.io/" },
+  { name: "Hyunsik Yoo", aff: "University of Illinois Urbana-Champaign", url: "https://hsyoo32.github.io/" },
+  { name: "Dongqi Fu", aff: "Meta", url: "https://dongqifu.github.io/" },
+  { name: "Yinglong Xia", aff: "Meta", url: "https://ai.meta.com/people/ying-long-xia/" },
+  { name: "Hong Li", aff: "Meta", url: "https://www.alphaxiv.org/@hong-li-meta" },
+  { name: "Philip S. Yu", aff: "University of Illinois Chicago", url: "https://cs.uic.edu/profiles/philip-yu/" },
   { name: "Hanghang Tong", aff: "University of Illinois Urbana-Champaign", url: "http://tonghanghang.org/" },
 ];
 
@@ -131,11 +130,12 @@ let tStart = 0;
 $("#sched").innerHTML = SCHEDULE.map((s, i) => {
   const t0 = tStart; tStart += s.min;
   const qa = !s.topics.length;
+  const clk = (m) => `${14 + Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`;
   return `<div class="sess reveal${qa ? " qa" : ""}${i === 0 ? " open" : ""}" id="part-${s.no}" ${s.scope ? `data-scope="${s.scope}"` : ""}>
     <button class="sess-h" ${qa ? "disabled" : ""} aria-expanded="${i === 0}">
       <span class="no">${s.no}</span>
       <span class="tt">${esc(s.title)}${s.sub ? `<small>${esc(s.sub)}</small>` : ""}</span>
-      <span class="dur">${s.min} min · ${t0}′–${tStart}′</span>
+      <span class="dur">${clk(t0)}–${clk(tStart)} · ${s.min} min</span>
       ${qa ? "<span></span>" : `<svg class="chev"><use href="#i-chev"/></svg>`}
     </button>
     ${qa ? "" : `<div class="sess-b"><div><div class="inner">
@@ -156,13 +156,13 @@ $("#timebar").addEventListener("click", (e) => {
 });
 
 /* ---------- people ---------- */
-$("#people").innerHTML = PEOPLE.map((p, i) => {
-  const ini = p.name.split(/\s+/).filter((w) => /^[A-Z]/.test(w) && !w.endsWith(".")).map((w) => w[0]).join("").slice(0, 2);
-  return `<div class="person reveal" data-scope="${SCOPE_ORDER[i % 4]}">
-    <div class="avatar">${p.photo ? `<img src="${p.photo}" alt="">` : ini}</div>
+$("#people").innerHTML = PEOPLE.map((p) => {
+  const tag = p.url ? "a" : "div";
+  const href = p.url ? ` href="${p.url}" target="_blank" rel="noopener"` : "";
+  return `<${tag} class="person reveal"${href}>
     <h3>${esc(p.name)}</h3><div class="aff">${esc(p.aff)}</div>
-    ${p.url ? `<a class="home" href="${p.url}" target="_blank" rel="noopener">Homepage <svg width="12" height="12"><use href="#i-ext"/></svg></a>` : ""}
-  </div>`;
+    ${p.url ? `<span class="home">Homepage <svg width="12" height="12"><use href="#i-ext"/></svg></span>` : ""}
+  </${tag}>`;
 }).join("");
 
 /* ---------- reading list ---------- */
