@@ -60,7 +60,7 @@ const PEOPLE = [
   { name: "Hyunsik Yoo", aff: "University of Illinois Urbana-Champaign", url: "https://hsyoo32.github.io/" },
   { name: "Dongqi Fu", aff: "Meta", url: "https://dongqifu.github.io/" },
   { name: "Yinglong Xia", aff: "Meta", url: "https://ai.meta.com/people/ying-long-xia/" },
-  { name: "Hong Li", aff: "Meta", url: "https://www.alphaxiv.org/@hong-li-meta" },
+  { name: "Hong Li", aff: "Meta", url: "https://scholar.google.com/citations?user=pl6w3IsAAAAJ" },
   { name: "Philip S. Yu", aff: "University of Illinois Chicago", url: "https://cs.uic.edu/profiles/philip-yu/" },
   { name: "Hanghang Tong", aff: "University of Illinois Urbana-Champaign", url: "http://tonghanghang.org/" },
 ];
