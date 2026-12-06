@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cold-Start Recommendation: A Knowledge-Centric Perspective · IEEE BigData 2026 Tutorial</title>
+  <meta name="description" content="IEEE BigData 2026 tutorial on cold-start recommendation: a unified, knowledge-centric view from content features and graph relations to cross-domain transfer and LLM-based / agentic methods.">
+  <meta property="og:title" content="Cold-Start Recommendation: A Knowledge-Centric Perspective">
+  <meta property="og:description" content="IEEE BigData 2026 Tutorial · content → graph → domain → world knowledge">
+  <meta property="og:image" content="https://yuanchenbei.github.io/tutorial/bigdata2026/assets/img/hero.jpg">
+  <meta property="og:url" content="https://yuanchenbei.github.io/tutorial/bigdata2026/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❄️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<!-- ============ icon sprite ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-paper" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></symbol>
+  <symbol id="i-slides" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M4.9 6l14.2 12M4.9 18L19.1 6M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+</svg>
+
+<!-- ============ nav ============ -->
+<nav class="nav" id="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#top"><span class="snow"><svg><use href="#i-snow"/></svg></span>Cold-Start <span class="b2">Tutorial</span></a>
+    <div class="nav-links">
+      <a href="#motivation">Motivation</a>
+      <a href="#framework">Framework</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#presenters">Presenters</a>
+      <a href="#papers">Reading List</a>
+      <a href="#cite">Cite</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn btn-sm" href="https://arxiv.org/abs/2501.01945" target="_blank" rel="noopener"><svg><use href="#i-paper"/></svg>Survey</a>
+      <a class="btn btn-sm btn-primary" href="https://github.com/YuanchenBei/Awesome-Cold-Start-Recommendation" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- ============ hero ============ -->
+<header class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <span class="pill"><span class="dot"></span>IEEE BigData 2026 · Tutorial</span>
+        <h1><span class="cold">Cold-Start</span><br>Recommendation</h1>
+        <div class="subtitle">A Knowledge-Centric Perspective</div>
+        <p class="lead">New users and new items arrive on every platform with <strong>no interaction history</strong>. This tutorial organizes a decade of cold-start research around one question: <strong>what knowledge can stand in for the missing interactions?</strong> The answers run from content features to graphs, auxiliary domains and the world knowledge in LLMs.</p>
+        <div class="hero-meta">
+          <!-- TODO: fill in date / time / room once the BigData program is out -->
+          <span><svg><use href="#i-cal"/></svg>Date &amp; time TBA</span>
+          <span><svg><use href="#i-pin"/></svg>IEEE BigData 2026 · room TBA</span>
+          <span><svg><use href="#i-clock"/></svg>2 hours</span>
+        </div>
+        <div class="hero-actions">
+          <span class="btn soon" title="Slides will be released before the tutorial"><svg><use href="#i-slides"/></svg>Slides <span class="tag">soon</span></span>
+          <a class="btn btn-primary" href="https://arxiv.org/abs/2501.01945" target="_blank" rel="noopener"><svg><use href="#i-paper"/></svg>Survey Paper</a>
+          <a class="btn" href="#papers"><svg><use href="#i-list"/></svg>Reading List</a>
+        </div>
+        <div class="affil-strip">
+          <div class="label">Presented by</div>
+          <div class="logos">
+            <a href="https://illinois.edu" target="_blank" rel="noopener"><img src="assets/img/logo-uiuc.png" alt="University of Illinois Urbana-Champaign"></a>
+            <a href="https://www.uic.edu" target="_blank" rel="noopener"><img src="assets/img/logo-uic.png" alt="University of Illinois Chicago"></a>
+            <a href="https://about.meta.com" target="_blank" rel="noopener"><img class="meta" src="assets/img/logo-meta.png" alt="Meta"></a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="assets/img/hero.webp" width="1200" height="900" alt="Illustration: a new item frozen in ice with 0 plays; a robot thaws it with knowledge and recommends it to a user.">
+        <div class="caption"><b>❄️ 0 plays.</b> With no interactions, collaborative filtering has nothing to say about a new item. External knowledge gives it a starting point.</div>
+      </div>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><div class="v num">342</div><div class="k">studies covered by our survey<br>(through Aug 2026)</div></div>
+      <div class="stat"><div class="v num">4</div><div class="k">knowledge scopes: content → graph → domain → world</div></div>
+      <div class="stat"><div class="v num">120<small>min</small></div><div class="k">7 parts, from problem formulation to agentic systems</div></div>
+      <div class="stat"><div class="v num" id="stat-papers">—</div><div class="k">papers in the searchable reading list, <span id="stat-code">—</span> with code</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ motivation ============ -->
+<section class="section" id="motivation">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Motivation</span>
+      <h2>Cold start is not an edge case. It happens all the time.</h2>
+      <p class="intro">On large, fast-moving platforms, new users and items keep arriving while reliable collaborative signals stay sparse or missing. Models have to fall back on auxiliary information that is heterogeneous, noisy and incomplete. Content, graph, transfer and LLM methods have each been studied in isolation. This tutorial puts them in one framework so their principles and trade-offs can be compared directly.</p>
+    </div>
+
+    <div class="question reveal">
+      What knowledge can <span class="hl">compensate for missing interaction signals</span>, and how should that knowledge be incorporated?
+      <small>The guiding question of this tutorial</small>
+    </div>
+
+    <div class="cs-grid">
+      <div class="cs-card reveal">
+        <div class="ico">🧑</div>
+        <h3>New users</h3>
+        <p>A user signs up and has no clicks, ratings or purchases yet. What should they see first?</p>
+        <div class="ex">signals: profile · onboarding · social ties</div>
+      </div>
+      <div class="cs-card reveal">
+        <div class="ico">📦</div>
+        <h3>New items</h3>
+        <p>A newly uploaded video, product or song has zero interactions. Who would want it?</p>
+        <div class="ex">signals: text · images · attributes · KG</div>
+      </div>
+      <div class="cs-card reveal">
+        <div class="ico">🌐</div>
+        <h3>New users &amp; items / domains</h3>
+        <p>Both sides are cold, or the whole domain is newly launched. Knowledge has to come from somewhere else.</p>
+        <div class="ex">signals: auxiliary domains · LLM priors</div>
+      </div>
+    </div>
+    <div class="settings reveal">
+      <span class="lbl">Settings covered</span>
+      <span class="chip"><b>strict</b> cold-start (0 interactions)</span>
+      <span class="chip"><b>few-shot</b> / normal cold-start</span>
+      <span class="chip"><b>long-tail</b> sparse entities</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ framework ============ -->
+<section class="section" id="framework">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">The framework</span>
+      <h2>Four expanding knowledge scopes</h2>
+      <p class="intro">We group methods by the <em>external knowledge</em> they use to fill the gap, not by model architecture. Each scope contains the one inside it. Moving outward adds expressive power and generalization, and usually adds modeling and system cost too. <strong>Click a ring to explore.</strong></p>
+    </div>
+
+    <div class="fw-grid reveal">
+      <div class="fw-map">
+        <svg viewBox="0 0 600 310" role="img" aria-label="Nested knowledge scopes: content features inside graph relations inside domain information inside world knowledge">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8A8378"/></marker>
+          </defs>
+          <ellipse class="ring" data-scope="world"   cx="300" cy="155" rx="292" ry="145" fill="#B5546E" fill-opacity=".10" stroke="#B5546E" stroke-opacity=".55" stroke-width="1.5"/>
+          <ellipse class="ring" data-scope="domain"  cx="245" cy="166" rx="228" ry="113" fill="#BC6A39" fill-opacity=".10" stroke="#BC6A39" stroke-opacity=".55" stroke-width="1.5"/>
+          <ellipse class="ring" data-scope="graph"   cx="190" cy="177" rx="166" ry="83"  fill="#557E44" fill-opacity=".11" stroke="#557E44" stroke-opacity=".55" stroke-width="1.5"/>
+          <ellipse class="ring" data-scope="content" cx="133" cy="188" rx="104" ry="54"  fill="#2F7F96" fill-opacity=".13" stroke="#2F7F96" stroke-opacity=".6"  stroke-width="1.5"/>
+
+          <!-- small glyphs -->
+          <g opacity=".55" pointer-events="none">
+            <g fill="#557E44"><circle cx="270" cy="128" r="4"/><circle cx="300" cy="118" r="4"/><circle cx="292" cy="146" r="4"/><circle cx="324" cy="138" r="4"/></g>
+            <g fill="none" stroke="#557E44" stroke-width="1.4"><path d="M270 128L300 118L324 138L292 146Z"/></g>
+            <g fill="none" stroke="#BC6A39" stroke-width="1.6"><rect x="380" y="98" width="20" height="15" rx="3"/><rect x="420" y="98" width="20" height="15" rx="3"/><path d="M401 106h17" marker-end="url(#arr)"/></g>
+            <g fill="#B5546E" font-family="JetBrains Mono" font-size="11" font-weight="600"><text x="487" y="70">LLM</text></g>
+          </g>
+
+          <text class="ring-label" x="133" y="186" text-anchor="middle" fill="#2F7F96">Content</text>
+          <text class="ring-sub"   x="133" y="202" text-anchor="middle" fill="#2F7F96">FEATURES</text>
+          <text class="ring-label" x="298" y="194" text-anchor="middle" fill="#557E44">Graph</text>
+          <text class="ring-sub"   x="298" y="210" text-anchor="middle" fill="#557E44">RELATIONS</text>
+          <text class="ring-label" x="413" y="178" text-anchor="middle" fill="#BC6A39">Domain</text>
+          <text class="ring-sub"   x="413" y="194" text-anchor="middle" fill="#BC6A39">INFORMATION</text>
+          <text class="ring-label" x="531" y="158" text-anchor="middle" fill="#B5546E">World</text>
+          <text class="ring-sub"   x="531" y="174" text-anchor="middle" fill="#B5546E">KNOWLEDGE</text>
+        </svg>
+        <div class="fw-axis"><span>narrow</span><div class="bar"></div><span>broad</span></div>
+        <div class="fw-axis" style="margin-top:4px"><span></span><span style="text-align:center">expressiveness &amp; generalization ↑ · modeling &amp; system cost ↑</span><span></span></div>
+        <div class="fw-tabs" id="fw-tabs"></div>
+      </div>
+
+      <div class="fw-panel" id="fw-panel" data-scope="content" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ schedule ============ -->
+<section class="section" id="schedule">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Tutorial program</span>
+      <h2>Seven parts in 120 minutes</h2>
+      <p class="intro">The program moves from the problem setting through each knowledge scope in turn, then covers evaluation, deployment and where the field is going. Click a part to see its topics.</p>
+    </div>
+
+    <div class="reveal">
+      <div class="timebar" id="timebar"></div>
+      <div class="timebar-scale"><span>0′</span><span>30′</span><span>60′</span><span>90′</span><span>120′</span></div>
+    </div>
+
+    <div class="sched" id="sched"></div>
+  </div>
+</section>
+
+<!-- ============ audience ============ -->
+<section class="section" id="audience">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Who it's for</span>
+      <h2>Audience &amp; learning outcomes</h2>
+    </div>
+    <div class="aud-grid">
+      <div class="box reveal">
+        <h3>Target audience</h3>
+        <p>Researchers, graduate students and practitioners in recommender systems, IR, machine learning, data mining, NLP and graph learning. It is especially useful for people coming to cold-start from <b>LLMs</b> or <b>graph learning</b>, and for engineers building recommenders with sparse data.</p>
+        <div class="tags">
+          <span class="chip">RecSys</span><span class="chip">Information Retrieval</span><span class="chip">Graph Learning</span><span class="chip">NLP / LLMs</span><span class="chip">Data Mining</span>
+        </div>
+        <h3 style="margin-top:24px">Prerequisites</h3>
+        <p>Basic familiarity with machine learning and recommender systems. <b>No prior expertise</b> in graph learning, cross-domain recommendation, LLMs or advanced cold-start methods is required.</p>
+        <div class="level">
+          <div class="bar">
+            <div style="width:25%;background:var(--content)">25%</div>
+            <div style="width:55%;background:var(--domain)">55%</div>
+            <div style="width:20%;background:var(--world)">20%</div>
+          </div>
+          <div class="lg"><span><i style="background:var(--content)"></i>beginner</span><span><i style="background:var(--domain)"></i>intermediate</span><span><i style="background:var(--world)"></i>advanced</span></div>
+        </div>
+      </div>
+      <div class="box reveal">
+        <h3>After the tutorial, you will be able to…</h3>
+        <ol class="outcomes">
+          <li><span><b>Identify the information bottleneck</b> behind different cold-start settings: new user, new item, strict, few-shot and long-tail.</span></li>
+          <li><span><b>Map available knowledge to a modeling paradigm</b>: content, graph, cross-domain transfer, or LLM-based and agentic.</span></li>
+          <li><span><b>Compare assumptions and trade-offs</b> in data efficiency, scalability, robustness and deployment cost.</span></li>
+          <li><span><b>Design more realistic evaluation protocols</b> that close the offline-to-online gap.</span></li>
+          <li><span><b>Judge when LLM-based and agentic techniques actually help</b> compared with conventional cold-start solutions.</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ presenters ============ -->
+<section class="section" id="presenters">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Presenters</span>
+      <h2>The tutorial team</h2>
+      <p class="intro">The team's expertise spans cold-start, graph-based and generative recommendation and LLM-based agents. We share one taxonomy and one set of terms, and prepare the slides together.</p>
+    </div>
+    <!-- To add a photo: replace the initials inside .avatar with <img src="assets/img/people/NAME.jpg" alt="">. -->
+    <div class="people" id="people"></div>
+  </div>
+</section>
+
+<!-- ============ reading list ============ -->
+<section class="section" id="papers">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Reading list</span>
+      <h2>Explore the papers behind the tutorial</h2>
+      <p class="intro">A searchable view of our <a href="https://github.com/YuanchenBei/Awesome-Cold-Start-Recommendation" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line-2)">Awesome-Cold-Start-Recommendation</a> list, grouped by the same knowledge-scope taxonomy. Filter by scope and technique, or search by title or venue.</p>
+    </div>
+
+    <div class="reveal">
+      <div class="rl-top">
+        <div class="tabs" id="rl-tabs" role="tablist"></div>
+        <label class="search"><svg><use href="#i-search"/></svg><input id="rl-q" type="search" placeholder="Search title, venue, technique…" aria-label="Search papers"></label>
+      </div>
+      <div class="rl-sub" id="rl-sub"></div>
+      <div class="rl" id="rl"></div>
+      <div class="rl-foot">
+        <span id="rl-count"></span>
+        <button class="btn btn-sm" id="rl-more">Show more</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ resources ============ -->
+<section class="section" id="resources">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Materials</span>
+      <h2>Resources</h2>
+    </div>
+    <div class="res-grid">
+      <a class="res reveal" href="https://arxiv.org/abs/2501.01945" target="_blank" rel="noopener">
+        <div class="ico">📄</div><h3>Survey paper</h3>
+        <p>Cold-Start Recommendation towards the Era of LLMs: A Comprehensive Survey and Roadmap. This is the foundation of the tutorial.</p>
+        <div class="go">arXiv:2501.01945 ↗</div>
+      </a>
+      <a class="res reveal" href="https://github.com/YuanchenBei/Awesome-Cold-Start-Recommendation" target="_blank" rel="noopener">
+        <div class="ico">⭐</div><h3>Curated reading list</h3>
+        <p>A continuously updated list of cold-start papers organized by our taxonomy. Pull requests are welcome.</p>
+        <div class="go">GitHub ↗</div>
+      </a>
+      <a class="res reveal" href="https://github.com/YuanchenBei/ColdRec" target="_blank" rel="noopener">
+        <div class="ico">🧰</div><h3>ColdRec toolkit</h3>
+        <p>An open-source benchmark toolbox that brings representative cold-start models and datasets together in one place.</p>
+        <div class="go">GitHub ↗</div>
+      </a>
+      <div class="res soon reveal">
+        <div class="ico">🖥️</div><h3>Tutorial slides</h3>
+        <p>Full slide deck for all seven parts.</p>
+        <div class="go">Coming before the tutorial</div>
+      </div>
+      <div class="res soon reveal">
+        <div class="ico">🗺️</div><h3>Taxonomy handout</h3>
+        <p>A one-page map of the four knowledge scopes and their method families.</p>
+        <div class="go">Coming soon</div>
+      </div>
+      <div class="res soon reveal">
+        <div class="ico">🎬</div><h3>Recording</h3>
+        <p>Video of the tutorial, if the conference records it.</p>
+        <div class="go">After the tutorial</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ cite ============ -->
+<section class="section last" id="cite">
+  <div class="container">
+    <div class="cite-grid">
+      <div class="cite-text reveal">
+        <span class="eyebrow">Citation</span>
+        <h2 style="margin-top:16px">If you find this useful, please cite</h2>
+        <p class="ref">Weizhi Zhang, Yuanchen Bei, Liangwei Yang, Henry Peng Zou, Peilin Zhou, Aiwei Liu, Yinghui Li, Hao Chen, Jianling Wang, Yu Wang, et al. <i>Cold-Start Recommendation towards the Era of Large Language Models (LLMs): A Comprehensive Survey and Roadmap.</i> arXiv:2501.01945, 2025.</p>
+      </div>
+      <div class="cite-box reveal">
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>coldstart-survey.bib</span><button class="copy" id="copy"><svg><use href="#i-copy"/></svg><span>Copy</span></button></div>
+<pre id="bib"><span class="k">@article</span>{zhang2025cold,
+  <span class="f">title</span>={Cold-Start Recommendation towards the Era of
+         Large Language Models (LLMs): A Comprehensive
+         Survey and Roadmap},
+  <span class="f">author</span>={Zhang, Weizhi and Bei, Yuanchen and
+          Yang, Liangwei and Zou, Henry Peng and Zhou, Peilin and
+          Liu, Aiwei and Li, Yinghui and Chen, Hao and
+          Wang, Jianling and Wang, Yu and others},
+  <span class="f">journal</span>={arXiv preprint arXiv:2501.01945},
+  <span class="f">year</span>={2025}
+}</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <span>© 2026 Cold-Start Recommendation Tutorial · IEEE BigData 2026</span>
+    <span><a href="https://github.com/YuanchenBei/Awesome-Cold-Start-Recommendation" target="_blank" rel="noopener">Reading list</a> · <a href="https://github.com/YuanchenBei/ColdRec" target="_blank" rel="noopener">ColdRec</a> · <a href="https://arxiv.org/abs/2501.01945" target="_blank" rel="noopener">Survey</a></span>
+  </div>
+</footer>
+
+<script src="assets/papers.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
