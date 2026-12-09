@@ -33,23 +33,24 @@ const SCOPES = {
   },
 };
 const SCOPE_ORDER = ["content", "graph", "domain", "world"];
+const SLIDES = "slides/Cold-Start-Recommendation-BigData2026.pdf";
 
 /* Durations for Parts I–V follow the proposal. Parts VI and VII split the proposal's
    20-minute "Evaluation, Deployment, and Future Directions" block. TODO: confirm the split. */
 const SCHEDULE = [
-  { no: "I", title: "Introduction and Problem Formulation", sub: "Why cold-start, and how we frame it", min: 15, scope: null,
+  { no: "I", page: 2, title: "Introduction and Problem Formulation", sub: "Why cold-start, and how we frame it", min: 15, scope: null,
     topics: ["New-user, new-item and user–item cold-start", "Strict cold-start, few-shot and long-tail settings", "Challenges caused by missing collaborative signals", "The knowledge-centric framework"] },
-  { no: "II", title: "Content-Based and Multimodal Methods", sub: "Scope 1 · content features", min: 15, scope: "content",
+  { no: "II", page: 9, title: "Content-Based and Multimodal Methods", sub: "Scope 1 · content features", min: 15, scope: "content",
     topics: ["User / item attributes and side information", "Textual and visual representations", "Feature fusion", "Aligning content with collaborative representations", "Data-efficient learning: meta-learning and embedding initialization"] },
-  { no: "III", title: "Graph-Based Methods", sub: "Scope 2 · graph relations", min: 15, scope: "graph",
+  { no: "III", page: 25, title: "Graph-Based Methods", sub: "Scope 2 · graph relations", min: 15, scope: "graph",
     topics: ["User–item, social, knowledge and heterogeneous graphs", "Neighborhood aggregation and relational inductive bias", "Graph augmentation", "Limitations under sparse connectivity"] },
-  { no: "IV", title: "Cross-Domain and Transfer Learning Methods", sub: "Scope 3 · domain information", min: 15, scope: "domain",
+  { no: "IV", page: 35, title: "Cross-Domain and Transfer Learning Methods", sub: "Scope 3 · domain information", min: 15, scope: "domain",
     topics: ["Knowledge transfer from auxiliary domains", "Embedding mapping and domain alignment", "Invariant and disentangled representations", "Positive vs. negative transfer under domain mismatch"] },
-  { no: "V", title: "LLM-Based and Agentic Methods", sub: "Scope 4 · world knowledge", min: 30, scope: "world",
+  { no: "V", page: 40, title: "LLM-Based and Agentic Methods", sub: "Scope 4 · world knowledge", min: 30, scope: "world",
     topics: ["LLMs as representation enhancers, recommenders, simulators and reasoning modules", "Semantic and world knowledge for cold entities", "Retrieval-augmented and generative cold-start pipelines", "Agentic recommendation: planning, memory, tool use and iterative interaction"] },
-  { no: "VI", title: "Evaluation and Deployment", sub: "From benchmarks to production", min: 10, scope: null,
+  { no: "VI", page: 53, title: "Evaluation and Deployment", sub: "From benchmarks to production", min: 10, scope: null,
     topics: ["Offline-to-online evaluation gaps", "Feedback dynamics", "Fairness, privacy and efficiency", "Large-scale deployment", "A reporting checklist for cold-start evaluation"] },
-  { no: "VII", title: "Future Directions", sub: "Cold-start in the era of personal agents", min: 10, scope: null,
+  { no: "VII", page: 69, title: "Future Directions", sub: "Cold-start in the era of personal agents", min: 10, scope: null,
     topics: ["Multimodal cold-start recommendation", "Recommendation foundation models", "Personal agents meeting a brand-new user with no memory", "Open challenges"] },
   { no: "Q&A", title: "Q&A and Discussion", sub: "", min: 10, scope: null, topics: [] },
 ];
@@ -140,7 +141,7 @@ $("#sched").innerHTML = SCHEDULE.map((s, i) => {
     </button>
     ${qa ? "" : `<div class="sess-b"><div><div class="inner">
       <ul>${s.topics.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
-      <div class="foot"><span class="btn btn-sm soon">Slides <span class="tag">soon</span></span>
+      <div class="foot">${s.page ? `<a class="btn btn-sm" href="${SLIDES}#page=${s.page}" target="_blank" rel="noopener"><svg><use href="#i-slides"/></svg>Slides · p.${s.page}</a>` : ""}
       ${s.scope ? `<a class="btn btn-sm" href="#papers" data-goto="${s.scope}">Related papers →</a>` : ""}</div>
     </div></div></div>`}
   </div>`;
