@@ -2,11 +2,12 @@
      viewBox="0 0 324 222" fill="none" stroke="#253e5a" stroke-width="3.5"
      stroke-linecap="round" stroke-linejoin="round">
   <title>Yuanchen and his personal AI assistant</title>
-  <desc>Yuanchen has an idea. His assistant suggests a paper, a meal and a movie, then sends a reminder.</desc>
+  <desc>Yuanchen has an idea. A tiny rabbit peeks out from behind the assistant as it suggests a paper, a meal and a movie, then sends a reminder.</desc>
   <style>
     .message { opacity: 0; transform-origin: 162px 38px; }
     .idea { opacity: 1; }
     .eyes { transform-box: fill-box; transform-origin: center; }
+    .rabbit { visibility: hidden; }
 
     /* Six turns, five seconds apart. The light comes on as the idea appears. */
     @media (prefers-reduced-motion: no-preference) {
@@ -22,6 +23,24 @@
       .eyes { animation: blink 6s ease-in-out infinite; }
       .assistant .eyes { animation-delay: -3.2s; }
       .assistant { animation: drift 5s ease-in-out infinite; }
+      /* The rabbit follows the four consecutive assistant bubbles, starting with the paper. */
+      .rabbit { animation: peek 30s ease-in-out -26s infinite; }
+      .rabbit-head { transform-origin: 133px 183px; animation: listen 5s ease-in-out -1s infinite; }
+      .rabbit-ear { transform-origin: 150px 149px; animation: twitch 5s ease-in-out -1s infinite; }
+      .rabbit .eyes { animation-delay: -1.6s; }
+    }
+    @keyframes peek {
+      0%, 67.2%, 100% { visibility: hidden; transform: translate(-86px, -38px); }
+      2% { visibility: visible; transform: translate(2px, -1px); }
+      2.8%, 65.3% { visibility: visible; transform: translate(0, 0); }
+    }
+    @keyframes listen {
+      0%, 100% { transform: translate(-2px, 2px) rotate(3deg) scale(.95); }
+      12%, 90% { transform: rotate(11deg) scale(.95); }
+    }
+    @keyframes twitch {
+      0%, 8%, 22%, 100% { transform: none; }
+      14% { transform: rotate(5deg); }
     }
     @keyframes illuminate {
       0%, 99%, 100% { fill: #ffe8a3; }
@@ -93,6 +112,33 @@
     </g>
     <path d="M84 133l3 4-5 1" stroke="#de9577" stroke-width="2.5"/>
     <path d="M73 149q12 6 23-1" stroke="#734047" stroke-width="3.1"/>
+  </g>
+
+  <!-- Mirror the rabbit so it peeks left from behind the assistant. -->
+  <g transform="translate(284 49) scale(-.741 .741)">
+    <g class="rabbit" fill="#fffaf3" stroke-width="3.4">
+      <ellipse cx="124" cy="203" rx="22" ry="4" fill="#e1ebf2" stroke="none"/>
+      <path d="M144 176c5 15-2 24-20 24s-24-11-17-26l24-9Z"/>
+      <g class="rabbit-head">
+        <path d="M126 151c-6-33 15-36 14-3Z"/>
+        <path d="M133 145q-2-8 0-12" stroke="#ffda9c" stroke-width="4"/>
+        <g class="rabbit-ear">
+          <path d="M142 148c1-23 14-32 18-23 2 6-4 17-7 26Z"/>
+          <path d="M149 144q1-8 6-14" stroke="#ffda9c" stroke-width="4"/>
+        </g>
+        <path d="M113 167c0-14 11-24 26-24s26 10 26 24c0 12-12 17-26 17s-26-5-26-17Z"/>
+        <g class="eyes" stroke="none" fill="#23364c">
+          <ellipse cx="133" cy="164" rx="3.9" ry="4.6"/>
+          <ellipse cx="153" cy="163" rx="3.9" ry="4.6"/>
+          <circle cx="134" cy="162.5" r="1.35" fill="white"/>
+          <circle cx="154" cy="161.5" r="1.35" fill="white"/>
+        </g>
+        <path d="M125 170h2m30-1h2" stroke="#ffcaa9" stroke-width="3.5"/>
+        <path d="M141.5 168h3l-1.5 1.5Z" fill="#82533c" stroke="#82533c" stroke-width="1.8"/>
+        <path d="M138 171q2 4 5 0 3 4 5 0" stroke-width="2.2"/>
+      </g>
+      <path d="M132 191c-5-6 1-13 7-10s4 10-1 12" stroke-width="2.6"/>
+    </g>
   </g>
 
   <!-- The assistant leans towards Yuanchen. -->

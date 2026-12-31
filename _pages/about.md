@@ -23,7 +23,7 @@ displayed on the page again.
   <h2><i class="fas fa-user" aria-hidden="true"></i>About Me</h2>
   <p>I am a Ph.D. student at the University of Illinois Urbana-Champaign, advised by Prof. Hanghang Tong.</p>
   <div class="research-focus">
-    <img src="images/personal-agent.svg?v={{ site.time | date: '%s' }}" width="324" height="222" alt="Yuanchen shares an idea with his personal AI assistant, who recommends a paper, a meal and a movie, then sends a reminder.">
+    <img src="images/personal-agent.svg?v={{ site.time | date: '%s' }}" width="324" height="222" alt="Yuanchen shares an idea. A tiny rabbit peeks out from behind his personal AI assistant as it suggests a paper, a meal and a movie, then sends a reminder.">
     <p>I work on <strong>human-centered AI</strong>. My long-term goal is to build <strong class="agent-goal">personalized and <span>interactive agents</span></strong> capable&nbsp;of&nbsp;omni&#8209;modal reasoning. Toward this goal, I currently focus on <strong>memory management</strong>, <strong>proactiveness</strong>, <strong>multimodal understanding</strong>, and <strong>long&#8209;horizon post&#8209;training</strong> for personalized agents.</p>
     <p class="contact-line">
       <svg class="contact-smile" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="#402e1e">
