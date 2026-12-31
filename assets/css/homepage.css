@@ -200,6 +200,7 @@ body { padding-bottom: 70px; }
 .project-list__tag { font: 650 13px/1.5 var(--body); color: var(--muted); }
 .project-list__stars { margin-left: auto; }
 .page__content .project-list__desc { font-size: 15px; color: #485e77; margin: 2px 0 0; }
+#-academic-services + .info-list li { font-size: 15px; }
 .info-list__label { font: 800 16px/1.5 var(--body); color: var(--ink); margin: 0; }
 
 @media (max-width: 850px) {
