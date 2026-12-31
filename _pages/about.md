@@ -62,7 +62,7 @@ displayed on the page again.
   <li>
     <h3><a href="https://arxiv.org/abs/2601.03515">Mem-Gallery: Benchmarking Multimodal Long-Term Conversational Memory for MLLM Agents</a>&nbsp;<span class="paper-venue">ACL 2026</span></h3>
     <div class="pub-authors"><strong>Yuanchen Bei</strong>, Tianxin Wei, Xuying Ning, Yanjun Zhao, Zhining Liu, Xiao Lin, Yada Zhu, Hendrik Hamann, Jingrui He, Hanghang Tong</div>
-    <div class="paper-impact"><img class="mini-icon" src="images/icons/star.svg" alt="">&nbsp;110+ GitHub stars · 3,000+ monthly downloads on Hugging Face</div>
+    <div class="paper-impact"><img class="mini-icon" src="images/icons/star.svg" alt="">&nbsp;120+ GitHub stars · 3,000+ monthly downloads on Hugging Face</div>
   </li>
   <li>
     <h3><a href="https://arxiv.org/abs/2611.05731">Prospective Memory for Proactive LLM Agents</a>&nbsp;<span class="paper-venue">arXiv 2026</span></h3>

@@ -9,25 +9,30 @@
     .eyes { transform-box: fill-box; transform-origin: center; }
     .rabbit { visibility: hidden; }
 
-    /* Six turns, five seconds apart. The light comes on as the idea appears. */
+    /* Scale the six turns and character movements together. */
     @media (prefers-reduced-motion: no-preference) {
-      .message { animation: turn 30s ease-in-out infinite; }
-      .idea { animation-delay: -1s; }
-      .bulb { animation: illuminate 30s ease-out infinite; }
-      .rays { transform-origin: 162px 32px; animation: spark 30s ease-out infinite; }
-      .paper { animation-delay: -26s; }
-      .meal { animation-delay: -21s; }
-      .movie { animation-delay: -16s; }
-      .reminder { animation-delay: -11s; }
-      .reply { animation-delay: -6s; }
-      .eyes { animation: blink 6s ease-in-out infinite; }
-      .assistant .eyes { animation-delay: -3.2s; }
-      .assistant { animation: drift 5s ease-in-out infinite; }
+      svg {
+        --speed: 1.2;
+        --cycle: calc(30s / var(--speed));
+        --turn: calc(var(--cycle) / 6);
+      }
+      .message { animation: turn var(--cycle) ease-in-out infinite; }
+      .idea { animation-delay: calc(-1s / var(--speed)); }
+      .bulb { animation: illuminate var(--cycle) ease-out infinite; }
+      .rays { transform-origin: 162px 32px; animation: spark var(--cycle) ease-out infinite; }
+      .meal { animation-delay: calc(-21s / var(--speed)); }
+      .movie { animation-delay: calc(-16s / var(--speed)); }
+      .reminder { animation-delay: calc(-11s / var(--speed)); }
+      .reply { animation-delay: calc(-6s / var(--speed)); }
+      .eyes { animation: blink calc(6s / var(--speed)) ease-in-out infinite; }
+      .assistant .eyes { animation-delay: calc(-3.2s / var(--speed)); }
+      .assistant { animation: drift var(--turn) ease-in-out infinite; }
       /* The rabbit follows the four consecutive assistant bubbles, starting with the paper. */
-      .rabbit { animation: peek 30s ease-in-out -26s infinite; }
-      .rabbit-head { transform-origin: 133px 183px; animation: listen 5s ease-in-out -1s infinite; }
-      .rabbit-ear { transform-origin: 150px 149px; animation: twitch 5s ease-in-out -1s infinite; }
-      .rabbit .eyes { animation-delay: -1.6s; }
+      .rabbit { animation: peek var(--cycle) ease-in-out infinite; }
+      .paper, .rabbit { animation-delay: calc(-26s / var(--speed)); }
+      .rabbit-head { transform-origin: 133px 183px; animation: listen var(--turn) ease-in-out calc(-1s / var(--speed)) infinite; }
+      .rabbit-ear { transform-origin: 150px 149px; animation: twitch var(--turn) ease-in-out infinite; }
+      .rabbit .eyes { animation-delay: calc(-1.6s / var(--speed)); }
     }
     @keyframes peek {
       0%, 67.2%, 100% { visibility: hidden; transform: translate(-86px, -38px); }

@@ -67,6 +67,9 @@ body { padding-bottom: 70px; }
 .author__icon-row { flex-direction: column; align-items: start; gap: 3px; margin-top: 14px; }
 .author__icon-row a { font: 650 13.5px/1.5 var(--body); min-height: 28px; gap: 7px; color: var(--text); }
 .author__icon-row a i { width: 16px; height: 16px; background: none; color: #447ab7; font-size: 14px; }
+.author__icon-row a:is(:hover, :focus-visible),
+.author__icon-row a:is(:hover, :focus-visible) i { color: #a85b16; }
+.author__icon-row a:is(:hover, :focus-visible) i { background: #fff0cb; }
 
 .page__content, .page__content p, .page__content li {
   font: 500 16.5px/1.57 var(--body);
