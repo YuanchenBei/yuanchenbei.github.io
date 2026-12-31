@@ -24,7 +24,7 @@ displayed on the page again.
   <p>I am a Ph.D. student at the University of Illinois Urbana-Champaign, advised by Prof. Hanghang Tong.</p>
   <div class="research-focus">
     <img src="images/personal-agent.svg?v={{ site.time | date: '%s' }}" width="324" height="222" alt="Yuanchen shares an idea with his personal AI assistant, who recommends a paper, a meal and a movie, then sends a reminder.">
-    <p>My research interest lies in <strong>human-centered AI</strong>. My long-term goal is to build <strong class="agent-goal">personalized and interactive agents</strong> capable of omni-modal reasoning. Toward this goal, I currently focus on <strong>memory management</strong>, <strong>proactiveness</strong>, <strong>multimodal understanding</strong>, and <strong>long&#8209;horizon post&#8209;training</strong> for personalized agents.</p>
+    <p>I work on <strong>human-centered AI</strong>. My long-term goal is to build <strong class="agent-goal">personalized and <span>interactive agents</span></strong> capable&nbsp;of&nbsp;omni&#8209;modal reasoning. Toward this goal, I currently focus on <strong>memory management</strong>, <strong>proactiveness</strong>, <strong>multimodal understanding</strong>, and <strong>long&#8209;horizon post&#8209;training</strong> for personalized agents.</p>
     <p class="contact-line">
       <svg class="contact-smile" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="#402e1e">
         <circle cx="12" cy="12" r="10.6" fill="#ffda61" stroke="#483625" stroke-width="1.8"/>

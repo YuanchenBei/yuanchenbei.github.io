@@ -96,15 +96,16 @@ body { padding-bottom: 70px; }
 .page__content #about-me::before { display: none; }
 .page__content [id] { scroll-margin-top: 84px; }
 .research-focus { display: flow-root; margin-top: 17px; }
-.research-focus img { float: right; width: min(18%, 136px); height: auto; margin: 0 0 0 20px; }
+.research-focus img { float: right; width: min(18%, 136px); height: auto; margin: 0 20px 0 16px; }
 .intro p { text-wrap: pretty; }
 .page__content .agent-goal {
-  display: inline-block;
-  max-width: 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
   font: 550 1.08em/1.25 var(--heading);
   color: var(--blue);
   background: linear-gradient(transparent 66%, #ffe498 66% 95%, transparent 95%) left center / 100% 100% no-repeat;
 }
+.agent-goal span { white-space: nowrap; }
 @media (prefers-reduced-motion: no-preference) {
   .agent-goal { animation: mark-goal .6s .15s ease-out backwards; }
   .avatar-assistant { transition: transform .25s ease-out; }
