@@ -1,7 +1,7 @@
 ---
 permalink: /
 title: ""
-excerpt: ""
+excerpt: "Yuanchen Bei is a Ph.D. student at UIUC studying human-centered AI and personal agents."
 author_profile: true
 redirect_from: 
   - /about/
@@ -19,21 +19,22 @@ displayed on the page again.
 {% assign url = gsDataBaseUrl | append: "google-scholar-stats/gs_data_shieldsio.json" %}
 {% endcomment %}
 
-<span class='anchor' id='about-me'></span>
-
-## Yuanchen Bei
-I am a Ph.D. Student at the University of Illinois Urbana-Champaign, advised by Prof. Hanghang Tong.
-
-My research interest lies in <span class="kw">human-centered AI</span>. My long-term goal is to build <span class="kw-underline">personalized and interactive agents capable of omni-modal reasoning</span>. Toward this goal, I currently focus on <strong>memory management</strong>, <strong>proactiveness</strong>, <strong>multimodal understanding</strong>, and <strong>long-horizon post&#8209;training</strong> for personalized agents.
-
-<span class="research-collab"><strong>Open to collaboration</strong> — feel free to reach out if you share interests in any of the directions below!</span>
-
-
-<!--
-👨‍💻‍ <font color="#dd0000">I am actively looking for Ph.D. opportunities in Fall 2025, and I sincerely appreciate potential opportunities!</font> 
--->
-
----
+<div class="intro" id="about-me">
+  <h2><i class="fas fa-user" aria-hidden="true"></i>About Me</h2>
+  <p>I am a Ph.D. student at the University of Illinois Urbana-Champaign, advised by Prof. Hanghang Tong.</p>
+  <div class="research-focus">
+    <img src="images/personal-agent.svg" width="324" height="222" alt="Yuanchen’s personal AI assistant recommends a paper, a meal and a movie, then sends a reminder.">
+    <p>My research interest lies in <strong>human-centered AI</strong>. My long-term goal is to build <strong class="agent-goal">personalized and interactive agents</strong> capable of omni-modal reasoning. Toward this goal, I currently focus on <strong>memory management</strong>, <strong>proactiveness</strong>, <strong>multimodal understanding</strong>, and <strong>long-horizon post&#8209;training</strong> for personalized agents.</p>
+    <p class="contact-line">
+      <svg class="contact-smile" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="#402e1e">
+        <circle cx="12" cy="12" r="10.6" fill="#ffda61" stroke="#483625" stroke-width="1.8"/>
+        <ellipse cx="8.5" cy="10" rx="1.2" ry="1.7"/>
+        <ellipse cx="15.5" cy="10" rx="1.2" ry="1.7"/>
+        <path d="M7.5 14q4.5 6 9 0" fill="none" stroke="#402e1e" stroke-linecap="round" stroke-width="2"/>
+      </svg> Feel free to get in touch if you’d like to connect or collaborate.&nbsp;<a href="mailto:{{ site.author.email }}" aria-label="Email Yuanchen Bei"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+    </p>
+  </div>
+</div>
 
 {% comment %}
 <span class='anchor' id='-news'></span>
@@ -51,38 +52,36 @@ My research interest lies in <span class="kw">human-centered AI</span>. My long-
 
 ---
 {% endcomment %}
-<span class='anchor' id='-publications'></span>
-<span class='anchor' id='-research-highlight'></span>
-
-
-## Research Highlight
-
-<p class="pub-note">Selected publications, grouped by research direction. <sup>*</sup> Equal contribution. Full list on <a href="https://scholar.google.com/citations?user=7XFbwrcAAAAJ">Google Scholar</a>.</p>
-
-<div class="pub-groups">
-<details class="pub-group" open>
-<summary><span class="pub-group__title">Agent Memory and Context Management</span></summary>
-<ul class="pub-list"><li><div class="pub-title"><a href="https://arxiv.org/abs/2601.03515">Mem-Gallery: Benchmarking Multimodal Long-Term Conversational Memory for MLLM Agents</a></div><div class="pub-authors"><strong>Yuanchen Bei</strong>, Tianxin Wei, Xuying Ning, Yanjun Zhao, Zhining Liu, Xiao Lin, Yada Zhu, Hendrik Hamann, Jingrui He, Hanghang Tong</div><div class="pub-venue"><span class="pub-venue__name">ACL 2026</span><span class="pub-tag">110+ GitHub Stars</span><span class="pub-tag">3000+ HuggingFace Monthly Downloads</span></div></li><li><div class="pub-title"><a href="https://arxiv.org/abs/2611.05731">Prospective Memory for Proactive LLM Agents</a></div><div class="pub-authors"><strong>Yuanchen Bei</strong>, Zhining Liu, Tianxin Wei, Weizhi Zhang, Zhichen Zeng, Philip S. Yu, Hendrik Hamann, Jingrui He, Hanghang Tong</div></li><li><div class="pub-title"><a href="https://arxiv.org/abs/2603.21520">Self-Evolving Memory for Automatic Prompt Optimization</a></div><div class="pub-authors">Guanbao Liang<sup>*</sup>, <strong>Yuanchen Bei</strong><sup>*</sup>, Sheng Zhou, Yuheng Qin, Huan Zhou, Bingxin Jia, Bin Li, Jiajun Bu</div></li><li><div class="pub-title"><a href="https://arxiv.org/abs/2610.23890">Latent Multimodal Memory Reasoning</a></div><div class="pub-authors">Cai Ke, Xinghao Chen, <strong>Yuanchen Bei</strong>, Yuni Lai, Keyu Chen, Ruizhi Qiao, Siyu An, Junnan Dong, Ruifeng Xu, Xing Sun</div></li><li><div class="pub-title"><a href="https://arxiv.org/abs/2511.20857">Evo-Memory: Benchmarking LLM Agent Test-time Learning with Self-Evolving Memory</a></div><div class="pub-authors">Tianxin Wei, Noveen Sachdeva, Benjamin Coleman, Zhankui He, <strong>Yuanchen Bei</strong>, Xuying Ning, Mengting Ai, Yunzhe Li, Jingrui He, Ed H. Chi, Chi Wang, Shuo Chen, Fernando Pereira, Wang-Cheng Kang, Derek Zhiyuan Cheng</div></li><li><div class="pub-title"><a href="https://arxiv.org/abs/2608.15071">Evo-Harness: Context-to-Harness Skill Compilation for Self-Evolving Agents</a></div><div class="pub-authors">Tianxin Wei, Zhan Shi, Minhua Lin, Bing He, Zewen Liu, Yisi Sang, <strong>Yuanchen Bei</strong>, Xuying Ning, Jiaru Zou, Ting-Wei Li, Xiao Lin, Yanjun Zhao, Chi Wang, Benoit Dumoulin, Dakuo Wang, Jingrui He, Hanqing Lu</div><div class="pub-venue"><span class="pub-venue__name">EMNLP 2026</span></div></li></ul>
-</details>
-<details class="pub-group" open>
-<summary><span class="pub-group__title">Agent Reasoning and Post-Training</span></summary>
-<ul class="pub-list"><li><div class="pub-title"><a href="https://arxiv.org/abs/2609.13734">PolicyMem: Geometric Policy Memory for LLM Governance</a></div><div class="pub-authors"><strong>Yuanchen Bei</strong>, Zhengzhang Chen, Yanjun Zhao, Haoyu Wang, Hanghang Tong, Haifeng Chen</div></li><li><div class="pub-title"><a href="https://arxiv.org/abs/2608.18575">Beyond LLM-Based Reasoning: Lightweight GNNs for Agent Failure Attribution</a></div><div class="pub-authors">Ting-Wei Li, <strong>Yuanchen Bei</strong>, Xiao Lin, Hanghang Tong</div><div class="pub-venue"><span class="pub-venue__name">NeurIPS 2026</span></div></li><li><div class="pub-title"><a href="https://arxiv.org/abs/2608.05446">EvoHarness-RL: Learning Runtime Harness Coordination for Self-Evolving Agents</a></div><div class="pub-authors">Xuying Ning, Dongqi Fu, Tianxin Wei, <strong>Yuanchen Bei</strong>, Xiyuan Yang, Wujiang Xu, Yueqi Song, Bingxuan Li, Zihao Li, Hanqing Zeng, Xiang Shen, Yajuan Wang, Yifan Wu, Qifan Wang, Jiayi Liu, Hong Li, Yinglong Xia, Xiangjun Fan, Hanghang Tong, Jingrui He</div></li></ul>
-</details>
-<details class="pub-group" open>
-<summary><span class="pub-group__title">User Modeling, Personalization, and Recommendation</span></summary>
-<ul class="pub-list"><li><div class="pub-title"><a href="https://doi.org/10.1145/3774904.3792800">AliBoostV2: CTR-Growth Balanced Boosting Framework in Billion-Scale Recommendation Platform</a></div><div class="pub-authors">Qijie Shen<sup>*</sup>, <strong>Yuanchen Bei</strong><sup>*</sup>, Zihong Huang, Xixian Wang, Zhibo Xiao, Dimin Wang, Jialin Zhu, Yuning Jiang, Feiran Huang, Hao Chen</div><div class="pub-venue"><span class="pub-venue__name">WWW 2026</span><span class="pub-tag">Applied at Alibaba</span></div></li><li><div class="pub-title"><a href="https://dl.acm.org/doi/10.1145/3711896.3737188">AliBoost: Ecological Boosting Framework in Alibaba Platform</a></div><div class="pub-authors">Qijie Shen<sup>*</sup>, <strong>Yuanchen Bei</strong><sup>*</sup>, Zihong Huang, Jialin Zhu, Keqin Xu, Boya Du, Jiawei Tang, Yuning Jiang, Feiran Huang, Xiao Huang, Hao Chen</div><div class="pub-venue"><span class="pub-venue__name">KDD 2025</span><span class="pub-tag">Applied at Alibaba</span></div></li><li><div class="pub-title"><a href="https://dl.acm.org/doi/10.1145/3701551.3703546">Large Language Model Simulator for Cold-Start Recommendation</a></div><div class="pub-authors">Feiran Huang, <strong>Yuanchen Bei</strong>, Zhenghang Yang, Junyi Jiang, Hao Chen, Qijie Shen, Senzhang Wang, Fakhri Karray, Philip S. Yu</div><div class="pub-venue"><span class="pub-venue__name">WSDM 2025</span><span class="pub-tag">Top-1 Most Cited Paper</span></div></li><li><div class="pub-title"><a href="https://dl.acm.org/doi/10.1145/3589334.3645517">Macro Graph Neural Networks for Online Billion-Scale Recommender Systems</a></div><div class="pub-authors">Hao Chen<sup>*</sup>, <strong>Yuanchen Bei</strong><sup>*</sup>, Qijie Shen, Yue Xu, Sheng Zhou, Wenbing Huang, Feiran Huang, Senzhang Wang, Xiao Huang</div><div class="pub-venue"><span class="pub-venue__name">WWW 2024</span><span class="pub-tag">Top-10 Influential Paper</span><span class="pub-tag">Applied at Alibaba</span></div></li><li><div class="pub-title"><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/10d52f5d2ef0f69ac10da7c962fb6db9-Abstract-Conference.html">Fine-Tuning Out-of-Vocabulary Item Recommendation with User Sequence Imagination</a></div><div class="pub-authors">Ruochen Liu, Hao Chen, <strong>Yuanchen Bei</strong>, Qijie Shen, Fangwei Zhong, Senzhang Wang, Jianxin Wang</div><div class="pub-venue"><span class="pub-venue__name">NeurIPS 2024</span><span class="pub-tag">Spotlight, Top 2%</span></div></li></ul>
-</details>
-<details class="pub-group" open>
-<summary><span class="pub-group__title">Graph Representation Learning</span></summary>
-<ul class="pub-list"><li><div class="pub-title"><a href="https://arxiv.org/abs/2606.31166">TAG-DLM: Diffusion Language Models for Text-Attributed Graph Learning</a></div><div class="pub-authors">Lingjie Chen<sup>*</sup>, <strong>Yuanchen Bei</strong><sup>*</sup>, Haobo Xu<sup>*</sup>, Yanjun Zhao, Yuzhong Chen, Hanghang Tong</div></li><li><div class="pub-title"><a href="https://dl.acm.org/doi/10.1145/3690624.3709197">Correlation-Aware Graph Convolutional Networks for Multi-Label Node Classification</a></div><div class="pub-authors"><strong>Yuanchen Bei</strong>, Weizhi Chen, Hao Chen, Sheng Zhou, Carl Yang, Jiapei Fan, Longtao Huang, Jiajun Bu</div><div class="pub-venue"><span class="pub-venue__name">KDD 2025</span></div></li><li><div class="pub-title"><a href="https://openreview.net/pdf/0447b73eb0fd4156c928c524b67af251008e70a4.pdf">Understanding and Enhancing Message Passing on Heterophilic Graphs via Compatibility Matrix</a></div><div class="pub-authors">Zhuonan Zheng, <strong>Yuanchen Bei</strong>, Zhiyao Zhou, Sheng Zhou, Yao Ma, Ming Gu, Hongjia Xu, Jiawei Chen, Jiajun Bu</div><div class="pub-venue"><span class="pub-venue__name">NeurIPS 2025</span></div></li></ul>
-</details>
+<div class="section-divider" aria-hidden="true"><i class="fas fa-star"></i></div>
+<div class="section-heading" id="-research-highlight">
+  <h2 id="-publications"><i class="fas fa-book-open" aria-hidden="true"></i>Selected Papers</h2>
+  <small class="pub-note"><sup>*</sup> Equal contribution.</small>
 </div>
 
----
+<ul class="selected-papers">
+  <li>
+    <h3><a href="https://arxiv.org/abs/2601.03515">Mem-Gallery: Benchmarking Multimodal Long-Term Conversational Memory for MLLM Agents</a>&nbsp;<span class="paper-venue">ACL 2026</span></h3>
+    <div class="pub-authors"><strong>Yuanchen Bei</strong>, Tianxin Wei, Xuying Ning, Yanjun Zhao, Zhining Liu, Xiao Lin, Yada Zhu, Hendrik Hamann, Jingrui He, Hanghang Tong</div>
+    <div class="paper-impact"><img class="mini-icon" src="images/icons/star.svg" alt="">&nbsp;110+ GitHub stars · 3,000+ monthly downloads on Hugging Face</div>
+  </li>
+  <li>
+    <h3><a href="https://arxiv.org/abs/2611.05731">Prospective Memory for Proactive LLM Agents</a>&nbsp;<span class="paper-venue">arXiv 2026</span></h3>
+    <div class="pub-authors"><strong>Yuanchen Bei</strong>, Zhining Liu, Tianxin Wei, Weizhi Zhang, Zhichen Zeng, Philip S. Yu, Hendrik Hamann, Jingrui He, Hanghang Tong</div>
+  </li>
+  <li>
+    <h3><a href="https://dl.acm.org/doi/10.1145/3711896.3737188">AliBoost: Ecological Boosting Framework in Alibaba Platform</a>&nbsp;<span class="paper-venue">KDD 2025</span></h3>
+    <div class="pub-authors">Qijie Shen<sup>*</sup>, <strong>Yuanchen Bei</strong><sup>*</sup>, Zihong Huang, Jialin Zhu, Keqin Xu, Boya Du, Jiawei Tang, Yuning Jiang, Feiran Huang, Xiao Huang, Hao Chen</div>
+    <div class="paper-impact">Applied at Alibaba</div>
+  </li>
+  <li>
+    <h3><a href="https://dl.acm.org/doi/10.1145/3589334.3645517">Macro Graph Neural Networks for Online Billion-Scale Recommender Systems</a>&nbsp;<span class="paper-venue">WWW 2024</span></h3>
+    <div class="pub-authors">Hao Chen<sup>*</sup>, <strong>Yuanchen Bei</strong><sup>*</sup>, Qijie Shen, Yue Xu, Sheng Zhou, Wenbing Huang, Feiran Huang, Senzhang Wang, Xiao Huang</div>
+    <div class="paper-impact"><img class="mini-icon" src="images/icons/trophy.svg" alt="">&nbsp;<a href="https://resources.paperdigest.org/2024/09/most-influential-www-papers-2024-09/">Top-10 Influential Paper</a> · Applied at Alibaba</div>
+  </li>
+</ul>
 
-<span class='anchor' id='-open-source-projects'></span>
-
-## Selected Open-Source Projects
+<div class="section-divider" aria-hidden="true"><i class="fas fa-star"></i></div>
+<h2 id="-open-source-projects"><i class="fas fa-code" aria-hidden="true"></i>Selected Open-Source Projects</h2>
 
 <ul class="project-list">
   <li>
@@ -101,19 +100,9 @@ My research interest lies in <span class="kw">human-centered AI</span>. My long-
     </div>
     <p class="project-list__desc">A curated reading list of papers on graph-based retrieval-augmented generation.</p>
   </li>
-  <li>
-    <div class="project-list__header">
-      <a class="project-list__name" href="https://github.com/YuanchenBei/Awesome-Cold-Start-Recommendation">Awesome-Cold-Start-Recommendation</a>
-      <span class="project-list__tag">Reading List</span>
-      <img class="project-list__stars" src="https://img.shields.io/github/stars/YuanchenBei/Awesome-Cold-Start-Recommendation" alt="stars">
-    </div>
-    <p class="project-list__desc">A curated reading list of papers on cold-start recommendation.</p>
-  </li>
 </ul>
 
-
----
-
+{% comment %}
 <span class='anchor' id='-honors-and-awards'></span>
 
 ## Honors and Awards
@@ -125,16 +114,21 @@ My research interest lies in <span class="kw">human-centered AI</span>. My long-
   <li><strong>Outstanding Graduate</strong> <span class="info-list__note">Master</span></li>
   <li><strong>Outstanding Undergraduate</strong> <span class="info-list__note">Bachelor</span></li>
 </ul>
+{% endcomment %}
 
+<div class="section-divider" aria-hidden="true"><i class="fas fa-star"></i></div>
+<h2 id="-tutorial"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i>Tutorial</h2>
 
----
-<span class='anchor' id='-academic-services'></span>
+<p class="tutorial-entry">
+  <span>IEEE BigData 2026</span>
+  <a href="/tutorial/bigdata2026/">Cold-Start Recommendation and Personalization</a>
+</p>
 
-
-## Academic Services
+<div class="section-divider" aria-hidden="true"><i class="fas fa-star"></i></div>
+<h2 id="-academic-services"><i class="fas fa-clipboard-check" aria-hidden="true"></i>Academic Services</h2>
 
 <ul class="info-list">
-  <li><span class="info-list__label">Conference Program Committee Member:</span> KDD (2024–2027), ICLR (2025–2027), WWW (2026–2027), WSDM (2026–2027), AAAI 2027, ICML 2026, NeurIPS 2026, ARR 2026, MM (2025–2026), CIKM (2025–2026), SIGIR 2025, SIGIR-AP 2025, ECAI 2024.</li>
+  <li><span class="info-list__label">Conference Program Committee Member:</span> KDD (2024–2027), ICLR (2025–2027), WWW (2026–2027), WSDM (2026–2027), AAAI 2027, ICML (2026–2027), NeurIPS 2026, ARR 2026, MM (2025–2027), CIKM (2025–2026), SIGIR 2025, SIGIR-AP 2025, ECAI 2024.</li>
   <li><span class="info-list__label">Journal Reviewer:</span> TMLR, IEEE TKDE, IEEE TNNLS, IEEE TII, IEEE TIP, ACM CSUR, ACM TKDD.</li>
 </ul>
 
@@ -186,17 +180,13 @@ and restore the Experiences entry in _data/navigation.yml.
 -->
 {% endcomment %}
 
----
-<span class='anchor' id='-misc'></span>
+<div class="section-divider" aria-hidden="true"><i class="fas fa-star"></i></div>
+<h2 id="-misc"><i class="fas fa-coffee" aria-hidden="true"></i>Misc</h2>
 
-## Misc
-
-In my free time, I enjoy learning about finance and the global economy, and I highly recommend <a class="link-quiet" href="https://www.youtube.com/@xiao_lin_shuo">小Lin说</a> for its engaging and accessible explainer videos. I’m also a movie lover (especially mysteries), a fan of Jisoo, and a dog lover.
+<p>In my free time, I enjoy learning about finance and the global economy, and I highly recommend <a class="link-quiet" href="https://www.youtube.com/@xiao_lin_shuo">小Lin说</a> for its engaging and accessible explainer videos. I’m also a movie lover&nbsp;<img class="mini-icon" src="images/icons/popcorn.svg" alt=""> (especially mysteries), a fan of Jisoo&nbsp;<img class="mini-icon" src="images/icons/flower.svg" alt="">, and a dog lover&nbsp;<img class="mini-icon" src="images/icons/puppy.svg" alt="">.</p>
 
 {% comment %}
 <span class="research-collab">If you share any of these interests, feel free to reach out. I’d be happy to make new friends!</span>
 {% endcomment %}
 
 **Languages:** Chinese (native), English (fluent), and Cantonese (proficient listening).
-
-<br>

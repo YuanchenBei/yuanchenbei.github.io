@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 324 222" fill="none" stroke="#253e5a" stroke-width="3.5"
+     stroke-linecap="round" stroke-linejoin="round">
+  <title>Yuanchen and his personal AI assistant</title>
+  <desc>Yuanchen shares his preferences. His assistant suggests a paper, a meal and a movie, then sends a reminder.</desc>
+  <style>
+    .message { opacity: 0; transform-origin: 162px 38px; }
+    .preference { opacity: 1; }
+    .eyes { transform-box: fill-box; transform-origin: center; }
+
+    /* Six turns, five seconds apart. Start with the heart fully visible. */
+    @media (prefers-reduced-motion: no-preference) {
+      .message { animation: turn 30s ease-in-out infinite; }
+      .preference { animation-delay: -1s; }
+      .paper { animation-delay: -26s; }
+      .meal { animation-delay: -21s; }
+      .movie { animation-delay: -16s; }
+      .reminder { animation-delay: -11s; }
+      .reply { animation-delay: -6s; }
+      .eyes { animation: blink 6s ease-in-out infinite; }
+      .assistant .eyes { animation-delay: -3.2s; }
+      .assistant { animation: drift 5s ease-in-out infinite; }
+    }
+    @keyframes turn {
+      0%, 17.667%, 100% { opacity: 0; transform: translateY(3px) scale(.93); }
+      1%, 16.667% { opacity: 1; transform: none; }
+    }
+    @keyframes blink {
+      0%, 62%, 65%, 100% { transform: scaleY(1); }
+      63.5% { transform: scaleY(.08); }
+    }
+    @keyframes drift {
+      0%, 100% { transform: translateY(1px); }
+      50% { transform: translateY(-3px); }
+    }
+  </style>
+
+  <defs>
+    <path id="bubble" d="M138 6h48q19 0 19 19v20q0 19-19 19h-27l-14 12 3-12h-10q-19 0-19-19V25q0-19 19-19Z"/>
+  </defs>
+
+  <g fill="#e1ebf2" stroke="none">
+    <ellipse cx="77" cy="207" rx="56" ry="6"/>
+    <ellipse cx="241" cy="208" rx="46" ry="5"/>
+  </g>
+
+  <!-- Hoodie with a folded collar and short drawstrings. -->
+  <path d="M29 199q3-24 30-30h37q28 6 32 30c-24 9-75 9-99 0Z" fill="#cdd4df"/>
+  <path d="M34 194q40 11 89 0l2 4c-22 7-69 8-93 0Z" fill="#abb7c9" stroke="none"/>
+  <path d="M47 194v8m62-8v8" stroke-width="2.7"/>
+  <path d="M58 157q-19 1-16 15 2 9 35 13 34-5 36-14 1-14-17-14Z" fill="#bdc8d8" stroke-width="3.2"/>
+  <path d="M60 154v12l17 13 19-13v-12Z" fill="#ffd7b7" stroke-width="2.8"/>
+  <path d="M52 166q13 3 25 14 11-10 25-14" stroke-width="3"/>
+  <path d="M66 183l-1 10m24-10 1 10" stroke="#fafbff" stroke-width="3.6"/>
+
+  <g transform="rotate(-3 77 115) translate(9 -7) scale(.88 1)">
+    <path d="M25 116C7 104 4 135 29 138C33 152 44 163 59 169C70 174 89 174 100 168C115 161 126 150 130 135C150 134 149 107 132 115V90L76 65 24 94Z" fill="#ffdec6"/>
+    <path d="M16 121q5-1 6 6m119-7q-5-1-6 6" stroke="#da9479" stroke-width="2.6"/>
+
+    <!-- Offset part with swept fringe, open forehead and tapered sides. -->
+    <path d="M28 118Q21 111 18 96L14 99Q13 75 33 59Q54 41 72 50Q92 39 124 61Q138 72 143 90L138 88Q141 99 132 117L127 119Q124 101 116 91Q105 78 81 76L87 81Q77 76 71 78Q49 81 39 96L41 87Q32 98 31 119Z" fill="#342c30" stroke="#282533"/>
+    <path d="M24 83Q40 55 63 57M88 55Q109 53 127 74" stroke="#544349" stroke-width="4.3"/>
+    <path d="M36 87Q47 70 64 68M78 68Q78 60 85 55M93 66Q113 68 126 86" stroke="#272531" stroke-width="2.8"/>
+
+    <!-- Brows and slightly flared black frames. -->
+    <path d="M42 104q10-7 26-2m25 0q14-6 25 1" stroke="#3a2c30" stroke-width="5"/>
+    <g fill="#fff" fill-opacity=".28" stroke="#181822" stroke-width="3.9">
+      <path d="M31 111Q46 105 66 108Q76 109 76 116L74 127Q72 135 60 135H49Q38 135 36 127Z"/>
+      <path d="M87 116Q87 108 98 107Q115 105 130 110L126 126Q124 134 114 134H101Q90 134 89 126Z"/>
+      <path d="M75 114Q81 110 88 114M31 111l-7 2m106-3 6 3" fill="none" stroke-width="4.8"/>
+    </g>
+    <path d="M34 112h2m89-1h2" stroke="#c3cede" stroke-width="1.8"/>
+    <g class="eyes" stroke="none" fill="#332c36">
+      <ellipse cx="58" cy="121" rx="6" ry="6.4"/>
+      <ellipse cx="109" cy="120" rx="6" ry="6.4"/>
+      <circle cx="60" cy="119" r="2" fill="#fff"/>
+      <circle cx="111" cy="118" r="2" fill="#fff"/>
+    </g>
+    <g fill="#ffa691" fill-opacity=".72" stroke="none">
+      <ellipse cx="45" cy="141" rx="6" ry="2.8"/>
+      <ellipse cx="117" cy="140" rx="6" ry="2.8"/>
+    </g>
+    <path d="M84 133l3 4-5 1" stroke="#de9577" stroke-width="2.5"/>
+    <path d="M73 149q12 6 23-1" stroke="#734047" stroke-width="3.1"/>
+  </g>
+
+  <!-- The assistant leans towards Yuanchen. -->
+  <g transform="translate(149 41) scale(.91)">
+    <g class="assistant">
+      <path d="M65 116Q58 174 103 174Q148 174 141 116Z" fill="#f9fcff"/>
+      <path d="M69 128Q103 136 138 120L138 114H68Z" fill="#badaff" stroke="none"/>
+      <g transform="rotate(-7 100 83)">
+        <path d="M106 45l4-20"/>
+        <circle cx="111" cy="20" r="8" fill="#ffda6d"/>
+        <rect x="26" y="68" width="152" height="34" rx="13" fill="#70aff7"/>
+        <rect x="36" y="39" width="132" height="87" rx="37" fill="#badaff"/>
+        <rect x="38" y="41" width="128" height="77" rx="35" fill="#fafdff" stroke="none"/>
+        <rect x="50" y="57" width="105" height="55" rx="25" fill="#223d5d" stroke-width="2.5"/>
+        <g class="eyes" stroke="none" fill="#dcf9ff">
+          <rect x="72" y="73" width="10" height="17" rx="5"/>
+          <rect x="115" y="73" width="10" height="17" rx="5"/>
+        </g>
+        <g fill="#ffa59b" stroke="none">
+          <ellipse cx="68" cy="94" rx="7" ry="3.3"/>
+          <ellipse cx="133" cy="94" rx="7" ry="3.3"/>
+        </g>
+        <path d="M92 91q6 9 13 0" stroke="#dcf9ff"/>
+      </g>
+      <circle cx="59" cy="148" r="14" fill="#8ec5ff"/>
+      <circle cx="149" cy="136" r="14" fill="#8ec5ff"/>
+    </g>
+  </g>
+
+  <!-- The tail of each bubble points to the speaker. -->
+  <g class="message preference">
+    <use xlink:href="#bubble" fill="#fff3c8"/>
+    <path d="M162 53c-5-4-21-14-21-25 0-12 15-15 21-4 7-11 21-8 21 4 0 10-15 21-21 25Z" stroke-width="3" fill="#ff897c"/>
+    <path d="M147 29q0-4 4-4" stroke="#ffded2" stroke-width="3"/>
+  </g>
+  <g class="message paper">
+    <use xlink:href="#bubble" transform="translate(324 0) scale(-1 1)" fill="#dff1ff"/>
+    <g stroke-width="2.8">
+      <path d="M143 15h27l9 9v31h-36Z" fill="#fffefa"/>
+      <path d="M169 15v11h10M150 31h14m-14 7h10m-10 7h6"/>
+      <path d="M178 55c-3-2-13-8-13-15 0-7 9-9 13-2 4-7 13-5 13 2 0 6-9 12-13 15Z" fill="#ff897c"/>
+    </g>
+  </g>
+  <g class="message meal">
+    <use xlink:href="#bubble" transform="translate(324 0) scale(-1 1)" fill="#dff1ff"/>
+    <g stroke-width="2.7">
+      <path d="M138 41h48q0 13-10 13h-28q-10 0-10-13Z" fill="#ffbe61"/>
+      <rect x="136" y="34" width="52" height="11" rx="5.5" fill="#97533d"/>
+      <path d="M142 33h39l-9 10-15-7h-15Z" fill="#ffdb48"/>
+      <path d="M140 27h44q10 7 1 9c-5 1-6-4-12-2q-6 5-12 1-5-3-11 0-5 3-12 0-6-3 2-8Z" fill="#92d877"/>
+      <path d="M137 29q2-15 25-15t25 15Z" fill="#ffb951"/>
+      <path d="M149 23l2-1m9-2h2m9 2 2 1" stroke="#fff8d5"/>
+    </g>
+  </g>
+  <g class="message movie">
+    <use xlink:href="#bubble" transform="translate(324 0) scale(-1 1)" fill="#dff1ff"/>
+    <g stroke-width="2.6">
+      <rect x="139" y="26" width="47" height="29" rx="4" fill="#ff9482"/>
+      <path d="M139 26h47v8h-47Z" fill="#344b67"/>
+      <g transform="rotate(-8 139 26)">
+        <rect x="139" y="18" width="47" height="8" rx="1.5" fill="#344b67"/>
+        <path d="M146 19l5 6m7-6 5 6m7-6 5 6" stroke="#fffdf8" stroke-width="4" stroke-linecap="butt"/>
+      </g>
+      <path d="M151 27l-5 6m17-6-5 6m17-6-5 6" stroke="#fffdf8" stroke-width="4" stroke-linecap="butt"/>
+      <path d="M158 38v13l12-6.5Z" fill="#fffdf8" stroke-width="2"/>
+    </g>
+  </g>
+  <g class="message reminder">
+    <use xlink:href="#bubble" transform="translate(324 0) scale(-1 1)" fill="#dff1ff"/>
+    <circle cx="162" cy="48" r="6" fill="#ffad54" stroke-width="2.8"/>
+    <path d="M162 15v4m-19 27c11-9 0-26 19-26s8 17 19 26Z" fill="#ffda68" stroke-width="3"/>
+    <path d="M136 32q0-7 6-11m40 0q6 4 6 11" stroke-width="3"/>
+  </g>
+  <g class="message reply">
+    <use xlink:href="#bubble" fill="#fff3c8"/>
+    <g stroke="none" fill="#34577b">
+      <circle cx="144" cy="35" r="5.5"/>
+      <circle cx="162" cy="35" r="5.5"/>
+      <circle cx="180" cy="35" r="5.5"/>
+    </g>
+  </g>
+</svg>

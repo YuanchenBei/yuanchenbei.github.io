@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" stroke="#573c36"
+     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .eyes { transform-origin: 18px 18px; animation: blink 5.8s ease-in-out infinite; }
+    }
+    @keyframes blink {
+      0%, 65%, 69%, 100% { transform: scaleY(1); }
+      67% { transform: scaleY(.12); }
+    }
+  </style>
+  <path d="M5 19Q5 5 18 5t13 14q1 12-13 12T5 19Z" fill="#ffda98"/>
+  <path d="M11 7Q4 3 2 13q-2 11 5 8 4-3 4-14ZM25 7q7-4 9 6 2 11-5 8-4-3-4-14Z" fill="#cf874e"/>
+  <ellipse cx="18" cy="24" rx="9" ry="6" fill="#fff4dc" stroke="none"/>
+  <g class="eyes" stroke="none" fill="#462f30">
+    <ellipse cx="12.5" cy="18" rx="1.9" ry="2.5"/>
+    <ellipse cx="23.5" cy="18" rx="1.9" ry="2.5"/>
+  </g>
+  <path d="M15 26v3a3 3 0 0 0 6 0v-3" fill="#ff918e"/>
+  <path d="M16 22h4l-2 2Z" fill="#573c36"/>
+  <path d="M13 25q2 3 5 0 3 3 5 0" fill="none" stroke-width="1.7"/>
+</svg>

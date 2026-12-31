@@ -6,14 +6,17 @@ main:
   # - title: "News"
   #   url: "/#-news"
 
-  - title: "Research Highlight"
+  - title: "Selected Papers"
     url: "/#-research-highlight"
 
   - title: "Open-Source Projects"
     url: "/#-open-source-projects"
 
-  - title: "Honors and Awards"
-    url: "/#-honors-and-awards"
+  # - title: "Honors and Awards"
+  #   url: "/#-honors-and-awards"
+
+  - title: "Tutorial"
+    url: "/#-tutorial"
 
   - title: "Academic Services"
     url: "/#-academic-services"

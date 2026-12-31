@@ -1,4 +1,14 @@
 <script src="assets/js/main.min.js"></script>
+<script>
+  $(function () {
+    // Native fragment navigation respects the sticky header's scroll margin.
+    var nav = $('#site-nav');
+    nav.find('a').off('click.smoothscroll');
+    nav.on('click', 'a', function () {
+      nav.find('button.close').trigger('click');
+    });
+  });
+</script>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8d7277546e154303b109ada17bbc7a73"}'></script><!-- End Cloudflare Web Analytics -->
 

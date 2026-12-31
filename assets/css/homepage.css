@@ -1,0 +1,218 @@
+/* Shared palette and typography for the personal homepage. */
+:root {
+  --paper: #fffdf8;
+  --ink: #233752;
+  --text: #32465e;
+  --muted: #556c83;
+  --blue: #245fb1;
+  --heading: Fredoka, "Trebuchet MS", sans-serif;
+  --body: Nunito, system-ui, sans-serif;
+}
+
+html, body, .masthead, .greedy-nav { background: var(--paper); }
+body { padding-bottom: 70px; }
+#main, .masthead { animation: none; }
+#main, .masthead__inner-wrap {
+  max-width: 1222px;
+  padding-inline: 35px;
+}
+.masthead { border-color: #eae9df; }
+.masthead__inner-wrap { padding-block: 11px; }
+.greedy-nav a { font: 750 15px/1.55 var(--body); color: var(--ink); }
+.greedy-nav .visible-links a::before { background: #ffdc74; border-radius: 50%; }
+.greedy-nav button { background: var(--blue); border-radius: 9px; }
+.greedy-nav .hidden-links { margin-top: 10px; }
+.greedy-nav .hidden-links a { font-size: 15px; }
+#main {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(38px, 5vw, 74px);
+  margin-top: 42px;
+}
+#main::after { display: none; }
+.page, .sidebar { float: none; padding: 0; width: auto; margin: 0; min-width: 0; }
+.sidebar { position: sticky; top: 104px; }
+.profile_box, .author__content { display: block; padding: 0; }
+.author__avatar, .author__avatar img { display: block; width: 165px; }
+.profile_box > .author__avatar { position: relative; }
+.profile_box > .author__avatar::after {
+  content: "";
+  position: absolute;
+  right: -3%;
+  bottom: 0;
+  width: 34%;
+  aspect-ratio: 1;
+  background: url("../../images/icons/assistant.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+.author__avatar img {
+  background: white;
+  padding: 5px;
+  box-shadow: 0 0 0 2px #34577b, 3px 5px 0 1px #c8e5ff;
+}
+.sidebar .author__name { margin: 22px 0 6px; font: 550 29px/1.15 var(--heading); color: var(--ink); }
+.sidebar .author__institution { font: 700 15px/1.6 var(--body); color: var(--text); }
+.sidebar .author__location { font: 550 14px/1.55 var(--body); color: var(--muted); }
+.author__divider, .author__urls-wrapper { display: none; }
+.author__icon-row { flex-direction: column; align-items: start; gap: 6px; margin-top: 21px; }
+.author__icon-row a { font: 650 14.5px/1.5 var(--body); min-height: 29px; gap: 10px; color: var(--text); }
+.author__icon-row a i { width: 18px; height: 18px; background: none; color: #447ab7; font-size: 15px; }
+
+.page__content, .page__content p, .page__content li {
+  font: 500 16.5px/1.57 var(--body);
+  color: var(--text);
+}
+.page__content a { color: var(--blue); font-weight: 750; }
+.page__content a.link-quiet { font-weight: inherit; }
+.page__content .mini-icon {
+  width: 1.25em;
+  height: 1.25em;
+  vertical-align: -0.26em;
+}
+.page__content strong { color: var(--ink); font-weight: 800; }
+.page__content h2 {
+  padding: 0;
+  border: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 40px 0 17px;
+  font: 550 25px/1.2 var(--heading);
+  color: var(--ink);
+  letter-spacing: 0;
+}
+.page__content h2 i { font-size: 20px; width: 24px; text-align: center; color: #4074ae; }
+.page__content #about-me, .page__content .intro h2 { margin-top: 0; }
+.page__content #about-me::before { display: none; }
+.page__content [id] { scroll-margin-top: 84px; }
+.research-focus { display: flow-root; margin-top: 17px; }
+.research-focus img { float: right; width: min(27%, 211px); height: auto; margin: 0 0 0 22px; }
+.intro p { text-wrap: pretty; }
+.page__content .agent-goal {
+  display: inline-block;
+  max-width: 100%;
+  font: 550 1.08em/1.25 var(--heading);
+  color: var(--blue);
+  background: linear-gradient(transparent 66%, #ffe498 66% 95%, transparent 95%);
+}
+.page__content .contact-line { margin: 14px 0 0; }
+.contact-smile { display: inline-block; margin-right: 4px; vertical-align: -0.18em; }
+.contact-line a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  vertical-align: middle;
+}
+
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0;
+}
+.section-divider::before, .section-divider::after {
+  content: "";
+  flex: 1;
+  height: 10px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='10'%3E%3Cpath d='M0 5 Q13 -1 26 5 T52 5' fill='none' stroke='%23d3e5f2' stroke-width='1.75'/%3E%3C/svg%3E") right center repeat-x;
+}
+.section-divider::after { transform: scaleX(-1); }
+.section-divider i {
+  font-size: 13px;
+  color: #ffebae;
+  -webkit-text-stroke: 0.8px #e6bf72;
+  transform: rotate(-10deg);
+}
+.section-divider + h2 { margin-top: 0; }
+
+/* Papers and tutorial */
+.section-heading, .page__content .tutorial-entry {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.section-heading { align-items: baseline; }
+.section-heading h2 { margin: 0; }
+.selected-papers { padding: 0; list-style: none; margin: 10px 0 0; }
+.selected-papers li { margin: 0; padding: 16px 0; }
+.selected-papers li:last-child { padding-bottom: 0; }
+.selected-papers li + li { border-top: 1.5px dashed #d5dfe2; }
+.selected-papers h3, .page__content .project-list__name, .tutorial-entry a {
+  font: 800 16.75px/1.4 var(--body);
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+.selected-papers h3 { text-wrap: pretty; }
+.selected-papers h3 a { font-weight: inherit; }
+.paper-venue, .tutorial-entry span {
+  font: 800 12.5px/1.4 var(--body);
+  white-space: nowrap;
+}
+.paper-venue {
+  margin-left: 4px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #eaf1f7;
+  color: #47617a;
+  letter-spacing: normal;
+  vertical-align: 0.08em;
+}
+.tutorial-entry span {
+  align-self: start;
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: #d4edff;
+  color: #235781;
+}
+.pub-authors { font: 500 14.4px/1.48 var(--body); color: var(--muted); margin-top: 4px; text-wrap: pretty; }
+.paper-impact { color: #925314; font-size: 13px; font-weight: 700; margin-top: 4px; }
+.paper-impact a { color: inherit; text-decoration: underline; text-underline-offset: 0.18em; }
+.page__content .pub-note { font: 500 13px/1.5 var(--body); color: var(--muted); margin: 0; }
+
+/* Projects, service and personal notes */
+.project-list, .info-list { padding: 0; border: 0; }
+.project-list li::before, .info-list li::before { content: none; }
+.project-list__header { column-gap: 12px; row-gap: 2px; }
+.project-list__name { overflow-wrap: anywhere; }
+.project-list__tag { font: 650 13px/1.5 var(--body); color: var(--muted); }
+.project-list__stars { margin-left: auto; }
+.page__content .project-list__desc { font-size: 15px; color: #485e77; margin: 2px 0 0; }
+.info-list__label { font: 800 16px/1.5 var(--body); color: var(--ink); margin: 0; }
+
+@media (max-width: 1000px) {
+  #main { grid-template-columns: 170px minmax(0, 1fr); gap: 35px; }
+  .author__avatar, .author__avatar img { width: 145px; }
+  .sidebar .author__name { font-size: 26px; }
+}
+@media (max-width: 850px) {
+  #main, .masthead__inner-wrap { max-width: 730px; padding-inline: 20px; }
+  #main { display: block; margin-top: 28px; }
+  .sidebar { position: static; margin-bottom: 25px; }
+  .profile_box { display: grid; grid-template-columns: 96px 1fr; gap: 2px 19px; align-items: center; }
+  .author__content { display: contents; }
+  .author__avatar, .author__avatar img { width: 92px; }
+  .author__avatar { grid-row: 1/4; }
+  .sidebar .author__name, .sidebar .author__institution, .sidebar .author__location { margin: 0; }
+  .author__icon-row { grid-column: 1/-1; margin-top: 13px; flex-flow: row wrap; gap: 4px 20px; }
+}
+@media (max-width: 640px) {
+  .author__icon-row { display: grid; grid-template-columns: repeat(2,max-content); column-gap: 15px; }
+  .author__icon-row a { font-size: 13.5px; gap: 7px; min-height: 32px; }
+  .page__content p, .page__content li { font-size: 16px; line-height: 1.52; }
+  .page__content h2 { font-size: 22px; gap: 9px; }
+  .page__content h2 i { width: 20px; font-size: 17px; }
+  .research-focus img { width: min(35%, 148px); margin: 0 0 0 10px; }
+  .section-divider { margin: 16px 0; }
+  .section-heading { gap: 10px; }
+  .section-heading .pub-note { font-size: 12px; }
+  .pub-authors { font-size: 14px; }
+  .project-list__stars { margin-left: 0; }
+}
+@media (max-width: 360px) {
+  .section-heading h2 { font-size: 19px; gap: 6px; }
+  .section-heading .pub-note { font-size: 11.5px; }
+}
