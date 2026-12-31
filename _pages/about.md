@@ -52,7 +52,7 @@ displayed on the page again.
 
 ---
 {% endcomment %}
-<div class="section-divider" aria-hidden="true"><i class="fas fa-star"></i></div>
+<div class="section-divider" aria-hidden="true"></div>
 <div class="section-heading" id="-research-highlight">
   <h2 id="-publications"><i class="fas fa-book-open" aria-hidden="true"></i>Selected Papers</h2>
   <small class="pub-note"><sup>*</sup> Equal contribution.</small>
@@ -80,7 +80,7 @@ displayed on the page again.
   </li>
 </ul>
 
-<div class="section-divider" aria-hidden="true"><i class="fas fa-star"></i></div>
+<div class="section-divider" aria-hidden="true"></div>
 <h2 id="-open-source-projects"><i class="fas fa-code" aria-hidden="true"></i>Selected Open-Source Projects</h2>
 
 <ul class="project-list">
@@ -116,7 +116,7 @@ displayed on the page again.
 </ul>
 {% endcomment %}
 
-<div class="section-divider" aria-hidden="true"><i class="fas fa-star"></i></div>
+<div class="section-divider" aria-hidden="true"></div>
 <h2 id="-tutorial"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i>Tutorial</h2>
 
 <p class="tutorial-entry">
@@ -124,7 +124,7 @@ displayed on the page again.
   <a href="/tutorial/bigdata2026/">Cold-Start Recommendation and Personalization</a>
 </p>
 
-<div class="section-divider" aria-hidden="true"><i class="fas fa-star"></i></div>
+<div class="section-divider" aria-hidden="true"></div>
 <h2 id="-academic-services"><i class="fas fa-clipboard-check" aria-hidden="true"></i>Academic Services</h2>
 
 <ul class="info-list">
@@ -180,7 +180,7 @@ and restore the Experiences entry in _data/navigation.yml.
 -->
 {% endcomment %}
 
-<div class="section-divider" aria-hidden="true"><i class="fas fa-star"></i></div>
+<div class="section-divider" aria-hidden="true"></div>
 <h2 id="-misc"><i class="fas fa-coffee" aria-hidden="true"></i>Misc</h2>
 
 <p>In my free time, I enjoy learning about finance and the global economy, and I highly recommend <a class="link-quiet" href="https://www.youtube.com/@xiao_lin_shuo">小Lin说</a> for its engaging and accessible explainer videos. I’m also a movie lover&nbsp;<img class="mini-icon" src="images/icons/popcorn.svg" alt=""> (especially mysteries), a fan of Jisoo&nbsp;<img class="mini-icon" src="images/icons/flower.svg" alt="">, and a dog lover&nbsp;<img class="mini-icon" src="images/icons/puppy.svg" alt="">.</p>
