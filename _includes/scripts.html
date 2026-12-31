@@ -7,6 +7,38 @@
     nav.on('click', 'a', function () {
       nav.find('button.close').trigger('click');
     });
+
+    // Keep the document order even when the mobile menu moves links.
+    const links = Array.from(nav[0].querySelectorAll('a'));
+    const sections = links.map(link => ({
+      link,
+      target: document.getElementById(link.hash.slice(1))
+    })).filter(item => item.target).sort((a, b) => a.target.offsetTop - b.target.offsetTop);
+    if (!sections.length) return;
+
+    function markSection() {
+      const height = window.innerHeight;
+      const remaining = document.documentElement.scrollHeight - height - window.scrollY;
+      const top = Math.max(84, height * .22);
+      // Move the reading line down on the last screen of short sections.
+      const line = Math.max(top, height - 2 * remaining);
+      let current = sections[0];
+      if (window.scrollY > 0) {
+        for (const item of sections) {
+          const y = item.target.getBoundingClientRect().top;
+          if (y <= line) current = item;
+          if (remaining <= 1 && y >= 83 && item.link.hash === location.hash) {
+            current = item;
+            break;
+          }
+        }
+      }
+      if (current.link.hasAttribute('aria-current')) return;
+      links.forEach(link => link.removeAttribute('aria-current'));
+      current.link.setAttribute('aria-current', 'location');
+    }
+    markSection();
+    $(window).on('scroll resize hashchange load', markSection);
   });
 </script>
 

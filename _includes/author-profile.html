@@ -6,6 +6,7 @@
 
   <div class="author__avatar">
     <img src="{{ author.avatar }}" class="author__avatar" alt="{{ author.name }}">
+    {% if page.url == "/" %}{% include avatar-assistant.svg %}{% endif %}
   </div>
 
   <div class="author__content">

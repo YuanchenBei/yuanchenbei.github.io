@@ -2,16 +2,18 @@
      viewBox="0 0 324 222" fill="none" stroke="#253e5a" stroke-width="3.5"
      stroke-linecap="round" stroke-linejoin="round">
   <title>Yuanchen and his personal AI assistant</title>
-  <desc>Yuanchen shares his preferences. His assistant suggests a paper, a meal and a movie, then sends a reminder.</desc>
+  <desc>Yuanchen has an idea. His assistant suggests a paper, a meal and a movie, then sends a reminder.</desc>
   <style>
     .message { opacity: 0; transform-origin: 162px 38px; }
-    .preference { opacity: 1; }
+    .idea { opacity: 1; }
     .eyes { transform-box: fill-box; transform-origin: center; }
 
-    /* Six turns, five seconds apart. Start with the heart fully visible. */
+    /* Six turns, five seconds apart. The light comes on as the idea appears. */
     @media (prefers-reduced-motion: no-preference) {
       .message { animation: turn 30s ease-in-out infinite; }
-      .preference { animation-delay: -1s; }
+      .idea { animation-delay: -1s; }
+      .bulb { animation: illuminate 30s ease-out infinite; }
+      .rays { transform-origin: 162px 32px; animation: spark 30s ease-out infinite; }
       .paper { animation-delay: -26s; }
       .meal { animation-delay: -21s; }
       .movie { animation-delay: -16s; }
@@ -20,6 +22,15 @@
       .eyes { animation: blink 6s ease-in-out infinite; }
       .assistant .eyes { animation-delay: -3.2s; }
       .assistant { animation: drift 5s ease-in-out infinite; }
+    }
+    @keyframes illuminate {
+      0%, 99%, 100% { fill: #ffe8a3; }
+      1.2%, 15% { fill: #ffcf43; }
+    }
+    @keyframes spark {
+      0%, 99%, 100% { opacity: 0; transform: scale(.6); }
+      1.3% { opacity: 1; transform: scale(1.1); }
+      2.1%, 15% { opacity: 1; transform: scale(1); }
     }
     @keyframes turn {
       0%, 17.667%, 100% { opacity: 0; transform: translateY(3px) scale(.93); }
@@ -112,10 +123,13 @@
   </g>
 
   <!-- The tail of each bubble points to the speaker. -->
-  <g class="message preference">
-    <use xlink:href="#bubble" fill="#fff3c8"/>
-    <path d="M162 53c-5-4-21-14-21-25 0-12 15-15 21-4 7-11 21-8 21 4 0 10-15 21-21 25Z" stroke-width="3" fill="#ff897c"/>
-    <path d="M147 29q0-4 4-4" stroke="#ffded2" stroke-width="3"/>
+  <g class="message idea">
+    <use xlink:href="#bubble" fill="#fff7dc"/>
+    <path class="rays" d="M135 31h5m44 0h5m-49-15 5 4m34 0 5-4m-44 30 5-4m34 0 5 4" stroke="#e99521" stroke-width="3.8"/>
+    <path d="M155 44h14v7q0 5-7 5t-7-5Z" fill="#afcff1" stroke-width="3"/>
+    <path class="bulb" d="M155 46c0-6-9-7-9-16a16 16 0 1 1 32 0c0 9-9 10-9 16Z" fill="#ffcf43" stroke-width="3.2"/>
+    <path d="M152 28q1-6 7-7" stroke="#fff9d6" stroke-width="3.5"/>
+    <path d="M157 33l5 5 5-5m-5 5v7m-6 6h12" stroke-width="2.8"/>
   </g>
   <g class="message paper">
     <use xlink:href="#bubble" transform="translate(324 0) scale(-1 1)" fill="#dff1ff"/>
